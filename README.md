@@ -7,113 +7,111 @@
 
 <br/><br/>
 
-# 📡 ONEE Télécom — Système de Gestion d'Infrastructure
+# 📡 ONEE Telecom — Infrastructure Management System
 
-> Application web de gestion centralisée des équipements de télécommunication  
-> développée lors d'un stage à l'**Office National de l'Électricité et de l'Eau Potable** — Oujda, 2025.
+> Centralized web application for managing telecom equipment  
+> Developed during an internship at the **National Office of Electricity and Drinking Water** — Oujda, 2025.
 
 <br/>
 
-[🚀 Démo](#interfaces) · [📦 Installation](#installation) · [🗄️ Base de données](#base-de-données) · [📄 Rapport de stage](./rapport_stage.pdf)
+[🚀 Demo](#interfaces) · [📦 Installation](#installation) · [🗄️ Database](#database) · [📄 Internship Report](./rapport_stage.pdf)
 
 </div>
 
 ---
 
-## 🎯 Contexte & Problématique
+## 🎯 Context & Problem
 
-Le Service Maintenance de la Direction de Transport Orientale (ONEE-Oujda) gérait ses équipements télécom **manuellement**, sans outil centralisé. Cela engendrait des erreurs, des pertes d'information et un manque de traçabilité.
+The Maintenance Department of the Eastern Transport Division (ONEE-Oujda) managed its telecom equipment **manually**, without a centralized tool. This caused errors, data loss, and lack of traceability.
 
-**Solution développée :** une application web complète permettant de centraliser l'inventaire, le suivi et la supervision de l'ensemble des équipements télécom de la région orientale.
+**Solution developed:** A complete web application to centralize inventory, monitoring, and supervision of all telecom equipment in the eastern region.
 
 ---
 
-## ✨ Fonctionnalités
+## ✨ Features
 
 | Module | Description |
 |---|---|
-| 🏢 **Postes** | CRUD complet — gestion des postes électriques (Oujda, Berkane, Selouane…) |
-| ⚙️ **Équipements** | Inventaire détaillé avec photo, version, marque et observations |
-| 📶 **Supports HF** | Gestion des liaisons haute fréquence et de leurs composants (CB, CC, BC) |
-| 🔗 **CPL** | Suivi des liaisons Courant Porteur en Ligne entre postes |
-| 📊 **Dashboard** | Vue d'ensemble avec statistiques graphiques en temps réel |
-| 🔐 **Authentification** | Système de login sécurisé avec gestion des rôles (Admin / Utilisateur) |
+| 🏢 **Sites** | Full CRUD — manage electrical sites (Oujda, Berkane, Selouane…) |
+| ⚙️ **Equipment** | Detailed inventory with photo, version, brand and notes |
+| 📶 **RF Supports** | Management of radio frequency links and their components (CB, CC, BC) |
+| 🔗 **CPL** | Tracking of Power Line Communication links between sites |
+| 📊 **Dashboard** | Overview with real-time graphical statistics |
+| 🔐 **Authentication** | Secure login system with role management (Admin / User) |
 
 ---
 
-## 🛠️ Stack Technique
+## 🛠️ Tech Stack
 
 ```
 Backend   →  PHP 7.4+  |  MySQLi  |  WAMP64
 Frontend  →  Bootstrap 5.3  |  Chart.js 3.7  |  HTML5 / CSS3 / JavaScript
-Base de données  →  MySQL 8.0+  |  phpMyAdmin
+Database  →  MySQL 8.0+  |  phpMyAdmin
 ```
 
 ---
 
-## 🗄️ Base de données
+## 🗄️ Database
 
-La base `onee_telecom` contient **6 tables** interconnectées :
+The `onee_telecom` database contains **6 interconnected tables**:
 
 ```
 onee_telecom/
-├── poste           — Postes électriques de la région
-├── supphf          — Supports HF et leurs attributs techniques
-├── cpl             — Liaisons CPL (voie, canal, état…)
-├── equipements     — Inventaire des équipements
-├── maintenances    — Historique des interventions
-└── users           — Comptes utilisateurs et rôles
+├── poste           — Electrical sites of the region
+├── supphf          — RF supports and their technical attributes
+├── cpl             — CPL links (channel, state…)
+├── equipements     — Equipment inventory
+├── maintenances    — Intervention history
+└── users           — User accounts and roles
 ```
 
-> Toutes les relations sont protégées par des **clés étrangères** avec `ON DELETE RESTRICT` pour garantir l'intégrité des données.
+> All relationships are protected by **foreign keys** with `ON DELETE RESTRICT` to ensure data integrity.
 
 ---
 
-## 🔒 Sécurité
+## 🔒 Security
 
-- ✅ **Prepared Statements** — protection contre les injections SQL
-- ✅ **`htmlspecialchars()`** — protection contre les attaques XSS
-- ✅ **Validation serveur** — contrôle exhaustif des données en entrée
-- ✅ **Gestion des rôles** — accès différenciés Admin / Utilisateur
-- ✅ **Logging centralisé** — traçabilité des erreurs et actions critiques
+- ✅ **Prepared Statements** — protection against SQL injections
+- ✅ **`htmlspecialchars()`** — protection against XSS attacks
+- ✅ **Server validation** — comprehensive input data control
+- ✅ **Role management** — differentiated access Admin / User
+- ✅ **Centralized logging** — error tracking and critical actions
 
 ---
 
 ## 🚀 Installation
 
-### Prérequis
-- WAMP / XAMPP installé et actif
+### Requirements
+- WAMP / XAMPP installed and active
 - PHP 7.4+, MySQL 8.0+
 
-### Étapes
+### Steps
 
 ```bash
-# 1. Cloner le dépôt dans le dossier www de WAMP
-git clone https://github.com/votre-username/onee-telecom.git
+# 1. Clone the repository to WAMP's www folder
+git clone https://github.com/Nouhailatl01/onee-telecom.git
 cd C:/wamp64/www/onee_site
 
-# 2. Importer la base de données
-# → Ouvrir phpMyAdmin → Créer la base onee_telecom → Importer onee_telecom.sql
+# 2. Import the database
+# → Open phpMyAdmin → Create onee_telecom database → Import schema.sql
 
-# 3. Configurer la connexion (db_config.php)
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'onee_telecom');
-define('DB_USER', 'root');
-define('DB_PASS', '');
+# 3. Configure the connection (config.php)
+cp config.example.php config.php
+# Then edit config.php with your credentials
 
-# 4. Accéder à l'application
+# 4. Access the application
 http://localhost/onee_site
 ```
 
 ---
 
-## 📐 Architecture & Conception
+## 📐 Architecture & Design
 
-La conception suit la méthodologie **MERISE** (MCD → MLD) et la modélisation **UML** :
+The design follows the **MERISE** methodology (ER diagram → Relational model) and **UML** modeling:
 
-- **Diagramme de cas d'utilisation** — acteurs : Administrateur, Utilisateur
-- **Diagrammes de séquence** — authentification, ajout de poste, gestion des équipements
-- **Diagramme de classes** — entités : Admin, Poste, Equipement, Support_HF, CPL
+- **Use case diagram** — actors: Administrator, User
+- **Sequence diagrams** — authentication, site addition, equipment management
+- **Class diagram** — entities: Admin, Site, Equipment, RF_Support, CPL
 
 ---
 
@@ -121,66 +119,66 @@ La conception suit la méthodologie **MERISE** (MCD → MLD) et la modélisation
 
 ### 🔐 Login
 ![Login Page](./screenshots/login.png)
-*Authentification sécurisée avec logo ONEE*
+*Secure authentication with ONEE logo*
 
 ### 📊 Dashboard
 ![Dashboard](./screenshots/dashboard.png)
-*KPIs en temps réel — postes actifs, CPL connectés, alertes*
+*Real-time KPIs — active sites, CPL links, alerts*
 
-### 🏢 Gestion des postes
-![Postes CRUD](./screenshots/postes.png)
-*Tableau paginé avec filtres et actions CRUD*
+### 🏢 Site Management
+![Sites CRUD](./screenshots/postes.png)
+*Paginated table with filters and CRUD actions*
 
-### ✏️ Ajout / modification
+### ✏️ Add / Edit
 ![Add Form](./screenshots/add-poste.png)
-*Formulaires validés côté client et serveur*
+*Forms validated on client and server side*
 
-### 🗄️ Base de données
+### 🗄️ Database
 ![PhpMyAdmin](./screenshots/phpmyadmin.png)
-*Console phpMyAdmin — 213 entrées, 6 tables*
+*phpMyAdmin console — 213 entries, 6 tables*
 
 ---
 
-## 📁 Structure du projet
+## 📁 Project Structure
 
 ```
 onee_site/
-├── index.php              — Point d'entrée / login
-├── dashboard.php          — Tableau de bord
-├── postes/                — Module gestion des postes
-├── equipements/           — Module équipements
-├── supphf/                — Module supports HF
-├── cpl/                   — Module CPL
-├── auth/                  — Authentification & sessions
-├── includes/              — Connexion DB, fonctions utilitaires
-├── assets/                — CSS, JS, images
-└── onee_telecom.sql       — Script d'initialisation de la base
+├── index.php              — Entry point / login
+├── dashboard.php          — Main dashboard
+├── poste.php              — Site management module
+├── equipements.php        — Equipment module
+├── supphf.php             — RF supports module
+├── cpl.php                — CPL module
+├── includes/              — DB connection, utility functions
+├── Photos/                — Equipment photos
+├── screenshots/           — Documentation screenshots
+└── schema.sql             — Database initialization script
 ```
 
 ---
 
-## 📚 Apprentissages clés
+## 📚 Key Learnings
 
-Ce projet m'a permis de mettre en pratique de bout en bout :
+This project allowed me to practice end-to-end:
 
-- La **conception de base de données relationnelle** (MERISE, normalisation)
-- Le **développement web full-stack** en PHP/MySQL sans framework
-- L'intégration de **bonnes pratiques de sécurité** (injections SQL, XSS)
-- La **modélisation UML** appliquée à un projet réel en milieu industriel
-- La **gestion de projet** en contexte professionnel (ONEE, encadrement technique)
+- **Relational database design** (MERISE, normalization)
+- **Full-stack web development** in PHP/MySQL without framework
+- **Security best practices** (SQL injections, XSS)
+- **UML modeling** applied to real-world industrial project
+- **Project management** in professional context (ONEE, technical supervision)
 
 ---
 
-## 👩‍💻 Auteure
+## 👩‍💻 Author
 
-**Nouhaila Touil** — Étudiante ingénieure, ENSA Oujda  
-Département Systèmes Électroniques, Informatiques et Réseaux (GSEIR)  
-Stage d'initiation — Section Télécom, ONEE-BE Oujda — 2025
+**Nouhaila Touil** — Engineering Student, ENSA Oujda  
+Electronic Systems, Computer Science & Networks Department (GSEIR)  
+Internship — Telecom Section, ONEE-BE Oujda — 2025
 
 ---
 
 <div align="center">
 
-*Développé avec ❤️ dans le cadre d'un stage à l'ONEE — Oujda, 2025*
+*Developed with ❤️ during an internship at ONEE — Oujda, 2025*
 
 </div>
